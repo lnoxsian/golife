@@ -1,0 +1,7 @@
+#N Pulsar
+#O Conway
+#C A period 3 oscillator.
+x = 15, y = 15, rule = B3/S23
+2b3o3b3o2b$b2o2bobo2b2ob$o2b4ob4o2bo$3o2b2ob2o2b3o$2bobo3bobo2b$2b3o3b
+3o2b$$2b3o3b3o2b$2bobo3bobo2b$3o2b2ob2o2b3o$o2b4ob4o2bo$b2o2bobo2b2ob
+$2b3o3b3o2b!

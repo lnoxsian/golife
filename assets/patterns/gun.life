@@ -1,0 +1,6 @@
+#N Gosper glider gun
+#O Bill Gosper
+#C A glider gun that produces a stream of gliders.
+x = 36, y = 9, rule = B3/S23
+24bo$22bobo$12b2o6b2o12b2o$11bo3bo4b2o12b2o$2o9bo5bo3b2o$2o9bo3bob2o4b
+o2bo$11bo5bo7b2o$12bo3bo$14b2o!
