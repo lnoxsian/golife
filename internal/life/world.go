@@ -137,6 +137,47 @@ func (w *World) SwapBuffers() {
 	w.Current, w.Next = w.Next, w.Current
 }
 
+// Resize dynamically adjusts the world grid size, copying existing cells that fit in the new dimensions.
+func (w *World) Resize(newW, newH int) {
+	if newW == w.Width && newH == w.Height {
+		return
+	}
+
+	newWordsPerRow := (newW + 63) / 64
+	newCurrent := make([]uint64, newH*newWordsPerRow)
+	newNext := make([]uint64, newH*newWordsPerRow)
+
+	minW := w.Width
+	if newW < minW {
+		minW = newW
+	}
+	minH := w.Height
+	if newH < minH {
+		minH = newH
+	}
+
+	oldWordsPerRow := w.WordsPerRow()
+
+	for y := 0; y < minH; y++ {
+		for x := 0; x < minW; x++ {
+			oldIdx := y*oldWordsPerRow + x/64
+			oldBit := uint(x % 64)
+			alive := (w.Current[oldIdx] & (1 << oldBit)) != 0
+
+			if alive {
+				newIdx := y*newWordsPerRow + x/64
+				newBit := uint(x % 64)
+				newCurrent[newIdx] |= (1 << newBit)
+			}
+		}
+	}
+
+	w.Width = newW
+	w.Height = newH
+	w.Current = newCurrent
+	w.Next = newNext
+}
+
 // Population counts total number of active/alive cells.
 func (w *World) Population() int {
 	pop := 0

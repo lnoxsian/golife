@@ -1,0 +1,18 @@
+# Binaries
+bin/
+golife
+
+# Go test binaries
+*.test
+*.out
+*.prof
+
+# IDE / Editor configurations
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS configurations
+.DS_Store
+Thumbs.db
