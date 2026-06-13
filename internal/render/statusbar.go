@@ -21,7 +21,7 @@ func (r *Renderer) DrawStatus(generation uint64, population int, running bool, f
 		runningStr = "YES"
 	}
 
-	statusText := fmt.Sprintf(" Gen: %d | Pop: %d | Running: %s | Speed: %.1f FPS | [Space] Play/Pause | [H] Statusbar | [T] Dots | [C] Clear | [R] Random | [Esc] Quit",
+	statusText := fmt.Sprintf(" Gen: %d | Pop: %d | Run: %s | %.1f FPS | [Space] Play/Pause | [N] Step | [C] Clear | [R] Random | [G] Glider | [P] Pulsar | [WASD] Pan | [+/-] Speed | [H] Status | [T] Dots | [Esc] Quit",
 		generation,
 		population,
 		runningStr,
