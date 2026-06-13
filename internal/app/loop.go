@@ -15,7 +15,10 @@ func (a *App) Run() error {
 	defer a.Renderer.Close()
 
 	a.Renderer.Screen.EnableMouse()
-	a.Renderer.Center(a.World.Width, a.World.Height)
+	a.InitWorld()
+	if !a.AutoScale {
+		a.Renderer.Center(a.World.Width, a.World.Height)
+	}
 	a.Render()
 
 	events := make(chan tcell.Event)

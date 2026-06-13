@@ -18,18 +18,26 @@ func main() {
 
 	flag.Parse()
 
-	if *width <= 0 || *height <= 0 {
+	autoScale := true
+	flag.Visit(func(f *flag.Flag) {
+		if f.Name == "width" || f.Name == "height" {
+			autoScale = false
+		}
+	})
+
+	if !autoScale && (*width <= 0 || *height <= 0) {
 		fmt.Fprintf(os.Stderr, "Error: width and height must be positive values\n")
 		os.Exit(1)
 	}
 
 	cfg := app.Config{
-		Width:   *width,
-		Height:  *height,
-		FPS:     *fps,
-		Random:  *random,
-		Pattern: *pattern,
-		Wrap:    *wrap,
+		Width:     *width,
+		Height:    *height,
+		FPS:       *fps,
+		Random:    *random,
+		Pattern:   *pattern,
+		Wrap:      *wrap,
+		AutoScale: autoScale,
 	}
 
 	application, err := app.NewApp(cfg)

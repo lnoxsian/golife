@@ -41,6 +41,34 @@ func TestStepGlider(t *testing.T) {
 	}
 }
 
+func TestWorldResize(t *testing.T) {
+	w := NewWorld(10, 10)
+	w.Set(2, 3, true)
+	w.Set(5, 5, true)
+
+	// Resize larger
+	w.Resize(20, 20)
+	if w.Width != 20 || w.Height != 20 {
+		t.Errorf("Expected size 20x20, got %dx%d", w.Width, w.Height)
+	}
+	if !w.Alive(2, 3) || !w.Alive(5, 5) {
+		t.Error("Existing cells should remain alive after growing size")
+	}
+
+	// Resize smaller
+	w.Resize(4, 4)
+	if w.Width != 4 || w.Height != 4 {
+		t.Errorf("Expected size 4x4, got %dx%d", w.Width, w.Height)
+	}
+	if !w.Alive(2, 3) {
+		t.Error("Cells within new boundaries should remain alive")
+	}
+	if w.Alive(5, 5) {
+		t.Error("Cells outside new boundaries should be discarded")
+	}
+}
+
+
 func BenchmarkStep128x128(b *testing.B) {
 	w := NewWorld(128, 128)
 	w.Randomize()

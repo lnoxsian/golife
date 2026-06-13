@@ -10,6 +10,7 @@ func (a *App) HandleEvent(event tcell.Event) {
 	switch ev := event.(type) {
 	case *tcell.EventResize:
 		a.Renderer.Screen.Sync()
+		a.UpdateWorldSize()
 	case *tcell.EventKey:
 		input.HandleKey(a, ev)
 	case *tcell.EventMouse:
@@ -19,6 +20,7 @@ func (a *App) HandleEvent(event tcell.Event) {
 			if a.Renderer.Zoom < 1 {
 				a.Renderer.Zoom = 1
 			}
+			a.UpdateWorldSize()
 		}
 	}
 }
