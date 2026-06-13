@@ -28,6 +28,8 @@ A professional-quality, interactive Conway's Game of Life in terminal written in
 | `P` | Load Pulsar (centered) |
 | `W` / `A` / `S` / `D` | Pan Viewport (Up / Left / Down / Right) |
 | `+` / `-` | Speed Up / Slow Down Simulation |
+| `H` | Toggle Bottom Statusbar |
+| `T` | Toggle Grid Dots (`·`) |
 | `ESC` | Quit |
 
 ---

@@ -9,7 +9,10 @@ import (
 func (r *Renderer) DrawGrid(world *life.World) {
 	r.Screen.Clear()
 	screenWidth, screenHeight := r.Screen.Size()
-	gridHeight := screenHeight - 1 // Last row reserved for status bar
+	gridHeight := screenHeight
+	if r.ShowStatus {
+		gridHeight = screenHeight - 1 // Last row reserved for status bar
+	}
 
 	aliveStyle := tcell.StyleDefault.Foreground(tcell.ColorGreen).Background(tcell.ColorBlack)
 	deadStyle := tcell.StyleDefault.Foreground(tcell.ColorDarkSlateGray).Background(tcell.ColorBlack)
@@ -29,8 +32,11 @@ func (r *Renderer) DrawGrid(world *life.World) {
 				if world.Alive(wx, wy) {
 					r.Screen.SetContent(sx, sy, '█', nil, aliveStyle)
 				} else {
-					// Draw a subtle dot for grid visual aid
-					r.Screen.SetContent(sx, sy, '·', nil, deadStyle)
+					if r.ShowGridDots {
+						r.Screen.SetContent(sx, sy, '·', nil, deadStyle)
+					} else {
+						r.Screen.SetContent(sx, sy, ' ', nil, deadStyle)
+					}
 				}
 			} else {
 				// Outside the active universe

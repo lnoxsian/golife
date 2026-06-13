@@ -183,6 +183,19 @@ func (a *App) PanDown() {
 	a.Renderer.PanDown()
 }
 
+// ToggleStatus toggles the status bar visibility and updates screen layout.
+func (a *App) ToggleStatus() {
+	a.Renderer.ShowStatus = !a.Renderer.ShowStatus
+	if a.AutoScale {
+		a.UpdateWorldSize()
+	}
+}
+
+// ToggleGridDots toggles the rendering of the helper dots on empty cells.
+func (a *App) ToggleGridDots() {
+	a.Renderer.ShowGridDots = !a.Renderer.ShowGridDots
+}
+
 // Quit sets the flag to exit the application loop.
 func (a *App) Quit() {
 	a.shouldQuit = true

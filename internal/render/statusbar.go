@@ -8,6 +8,9 @@ import (
 
 // DrawStatus renders the status bar at the bottom of the terminal window.
 func (r *Renderer) DrawStatus(generation uint64, population int, running bool, fps float64) {
+	if !r.ShowStatus {
+		return
+	}
 	width, height := r.Screen.Size()
 	statusRow := height - 1
 
@@ -18,7 +21,7 @@ func (r *Renderer) DrawStatus(generation uint64, population int, running bool, f
 		runningStr = "YES"
 	}
 
-	statusText := fmt.Sprintf(" Gen: %d | Pop: %d | Running: %s | Speed: %.1f FPS | [Space] Pause/Play | [N] Step | [C] Clear | [R] Random | [G] Glider | [P] Pulsar | [WASD] Pan | [+/-] Speed | [Esc] Quit",
+	statusText := fmt.Sprintf(" Gen: %d | Pop: %d | Running: %s | Speed: %.1f FPS | [Space] Play/Pause | [H] Statusbar | [T] Dots | [C] Clear | [R] Random | [Esc] Quit",
 		generation,
 		population,
 		runningStr,

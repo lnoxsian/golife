@@ -18,6 +18,8 @@ type AppController interface {
 	PanRight()
 	PanUp()
 	PanDown()
+	ToggleStatus()
+	ToggleGridDots()
 	Quit()
 }
 
@@ -50,6 +52,10 @@ func HandleKey(ctrl AppController, event *tcell.EventKey) {
 			ctrl.PanDown()
 		case 'd', 'D':
 			ctrl.PanRight()
+		case 'h', 'H':
+			ctrl.ToggleStatus()
+		case 't', 'T':
+			ctrl.ToggleGridDots()
 		}
 	case tcell.KeyEscape:
 		ctrl.Quit()

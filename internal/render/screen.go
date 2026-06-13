@@ -5,10 +5,12 @@ import (
 )
 
 type Renderer struct {
-	Screen  tcell.Screen
-	OffsetX int
-	OffsetY int
-	Zoom    int
+	Screen       tcell.Screen
+	OffsetX      int
+	OffsetY      int
+	Zoom         int
+	ShowStatus   bool
+	ShowGridDots bool
 }
 
 // NewRenderer creates a new Renderer instance.
@@ -18,10 +20,12 @@ func NewRenderer() (*Renderer, error) {
 		return nil, err
 	}
 	return &Renderer{
-		Screen:  s,
-		OffsetX: 0,
-		OffsetY: 0,
-		Zoom:    1,
+		Screen:       s,
+		OffsetX:      0,
+		OffsetY:      0,
+		Zoom:         1,
+		ShowStatus:   true,
+		ShowGridDots: true,
 	}, nil
 }
 
