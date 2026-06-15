@@ -9,9 +9,9 @@ build:
 run: build
     ./bin/golife
 
-# Run the application in a wrapped toroidal universe with randomized noise
+# Run the application with randomized noise
 run-random: build
-    ./bin/golife --random --wrap
+    ./bin/golife --random
 
 # Run the application loading a specific pattern preset or file path
 run-pattern pattern: build

@@ -68,6 +68,40 @@ func TestWorldResize(t *testing.T) {
 	}
 }
 
+func TestWorldWrap(t *testing.T) {
+	// Wrap = false
+	w := NewWorld(10, 10)
+	w.Wrap = false
+	w.Set(10, 0, true)
+	if w.Alive(10, 0) {
+		t.Error("Expected cell at (10, 0) to be dead/out of bounds when Wrap is false")
+	}
+	if w.Alive(0, 0) {
+		t.Error("Expected cell at (0, 0) to be dead when setting out of bounds")
+	}
+
+	// Wrap = true
+	w.Wrap = true
+	w.Set(10, 0, true) // Should wrap to (0, 0)
+	if !w.Alive(0, 0) {
+		t.Error("Expected cell to wrap to (0, 0)")
+	}
+	if !w.Alive(10, 0) {
+		t.Error("Alive check at (10, 0) should wrap and report alive")
+	}
+
+	w.Set(-1, -1, true) // Should wrap to (9, 9)
+	if !w.Alive(9, 9) {
+		t.Error("Expected negative coordinate cell to wrap to (9, 9)")
+	}
+
+	w.Toggle(10, 10) // Wraps to (0, 0) -> should toggle (0, 0) to false
+	if w.Alive(0, 0) {
+		t.Error("Expected Toggle to wrap and set (0, 0) to false")
+	}
+}
+
+
 
 func BenchmarkStep128x128(b *testing.B) {
 	w := NewWorld(128, 128)

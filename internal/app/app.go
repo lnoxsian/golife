@@ -14,7 +14,6 @@ type Config struct {
 	FPS       int
 	Random    bool
 	Pattern   string
-	Wrap      bool
 	AutoScale bool
 }
 
@@ -42,7 +41,7 @@ func NewApp(cfg Config) (*App, error) {
 	}
 
 	world := life.NewWorld(wWidth, wHeight)
-	world.Wrap = cfg.Wrap
+	world.Wrap = true
 
 	renderer, err := render.NewRenderer()
 	if err != nil {

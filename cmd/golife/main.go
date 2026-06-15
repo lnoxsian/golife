@@ -14,7 +14,6 @@ func main() {
 	fps := flag.Int("fps", 10, "frames per second")
 	random := flag.Bool("random", false, "randomize initial world state")
 	pattern := flag.String("pattern", "", "preset pattern (glider, pulsar, gun) or path to RLE file")
-	wrap := flag.Bool("wrap", false, "wrap around boundaries (toroidal world)")
 
 	flag.Parse()
 
@@ -36,7 +35,6 @@ func main() {
 		FPS:       *fps,
 		Random:    *random,
 		Pattern:   *pattern,
-		Wrap:      *wrap,
 		AutoScale: autoScale,
 	}
 

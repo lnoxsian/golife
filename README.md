@@ -63,7 +63,7 @@ To run simulation benchmarks:
 just bench
 ```
 
-To run with options (e.g. randomized wrapped grid):
+To run with options (e.g. randomized grid):
 ```bash
 just run-random
 ```
@@ -77,14 +77,13 @@ just run-random
 - `--height`: Grid height (default: `100`)
 - `--fps`: Initial frame/tick rate (default: `10`)
 - `--random`: Seeding with randomized noise on launch (default: `false`)
-- `--wrap`: Wrap grid boundaries (toroidal universe) (default: `false`)
 - `--pattern`: Preset name (`glider`, `pulsar`, `gun`) or path to a custom RLE file to load on start.
 
 ### Examples
 
-1. **Toroidal universe with randomized noise**:
+1. **Randomized noise**:
    ```bash
-   ./bin/golife --random --wrap
+   ./bin/golife --random
    ```
 
 2. **Load Gosper's Glider Gun**:

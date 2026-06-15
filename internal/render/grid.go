@@ -28,6 +28,11 @@ func (r *Renderer) DrawGrid(world *life.World) {
 				wy /= r.Zoom
 			}
 
+			if world.Wrap {
+				wx = (wx%world.Width + world.Width) % world.Width
+				wy = (wy%world.Height + world.Height) % world.Height
+			}
+
 			if wx >= 0 && wx < world.Width && wy >= 0 && wy < world.Height {
 				if world.Alive(wx, wy) {
 					r.Screen.SetContent(sx, sy, '█', nil, aliveStyle)
